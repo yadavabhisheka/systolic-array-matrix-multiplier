@@ -6,4 +6,4 @@ The project includes a C++ golden reference model, SystemVerilog RTL design, UVM
 
 ## Architecture
 
-![Final Accelerator Architecture](docs/month_1/resources/final_arch.png)
+![Final Accelerator Architecture](docs/resources/arch_proposed.png)
