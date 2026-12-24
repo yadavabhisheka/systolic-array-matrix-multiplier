@@ -1,0 +1,77 @@
+# vsim -c -l docs/report/tb_pe.txt -onfinish stop work.tb_pe -do "run -all; quit -f" 
+# Start time: 10:47:14 on Dec 24,2026
+# ** Note: (vsim-3812) Design is being optimized...
+# //  Questa Sim-64
+# //  Version 2021.1 win64 Jan 19 2021
+# //
+# //  Copyright 1991-2021 Mentor Graphics Corporation
+# //  All Rights Reserved.
+# //
+# //  QuestaSim and its associated documentation contain trade
+# //  secrets and commercial or financial information that are the property of
+# //  Mentor Graphics Corporation and are privileged, confidential,
+# //  and exempt from disclosure under the Freedom of Information Act,
+# //  5 U.S.C. Section 552. Furthermore, this information
+# //  is prohibited from disclosure under the Trade Secrets Act,
+# //  18 U.S.C. Section 1905.
+# //
+# Loading sv_std.std
+# Loading work.accelerator_pkg(fast)
+# Loading work.pe_sv_unit(fast)
+# Loading work.tb_pe(fast)
+# run -all
+# PASS TC01_RESET | expected= 0 actual = 0
+# PASS TC02_UNLOADED | expected= 10 actual = 10
+# PASS TC03_LOAD | expected= 15 actual = 15
+# PASS TC04_POS_POS | expected= 34 actual = 34
+# PASS TC05_NEG_POS | expected= 10 actual = 10
+# PASS TC06_LOAD | expected= 0 actual = 0
+# PASS TC06_POS_NEG | expected= -16 actual = -16
+# PASS TC07_NEG_NEG | expected= 18 actual = 18
+# PASS TC08_ZERO_ACT | expected= 55 actual = 55
+# PASS TC09_LOAD_ZERO | expected= 0 actual = 0
+# PASS TC09_ZERO_WEIGHT | expected= -20 actual = -20
+# PASS TC10_LOAD | expected= 0 actual = 0
+# PASS TC10_INVALID | expected= 33 actual = 33
+# PASS TC11_DISABLED | expected= 33 actual = 33
+# PASS TC12_CLEAR | expected= 0 actual = 0
+# PASS TC12_RETAIN | expected= 10 actual = 10
+# PASS TC13_CLEAR_OVER_LOAD | expected= 0 actual = 0
+# PASS TC13_REUSE_1 | expected= 10 actual = 10
+# PASS TC13_REUSE_2 | expected= 25 actual = 25
+# PASS TC13_RESET_PRIORITY | expected= 0 actual = 0
+# PASS TC13_UNLOADED | expected= 10 actual = 10
+# PASS TC14_LOAD_1 | expected= 0 actual = 0
+# PASS TC14_WEIGHT_1 | expected= 6 actual = 6
+# PASS TC14_LOAD_2 | expected= 0 actual = 0
+# PASS TC14_WEIGHT_2 | expected= -8 actual = -8
+# PASS TC15_LOAD_MIN | expected= 0 actual = 0
+# PASS TC15_MAX_POS | expected= 16384 actual = 16384
+# PASS TC16_MAX_NEG | expected= -16256 actual = -16256
+# PASS TC17_LOAD | expected= 0 actual = 0
+# PASS TC17_OVERFLOW | expected= -2147483648 actual = -2147483648
+# PASS TC17_UNDERFLOW | expected= 2147483647 actual = 2147483647
+# PASS TC18_LOAD | expected= 0 actual = 0
+# PASS TC18_STREAM_1 | expected= 2 actual = 2
+# PASS TC18_STREAM_2 | expected= 6 actual = 6
+# PASS TC18_STREAM_3 | expected= 12 actual = 12
+# PASS TC18_STREAM_4 | expected= 20 actual = 20
+# PASS TC18_STREAM_5 | expected= 30 actual = 30
+# PASS TC18_STREAM_6 | expected= 42 actual = 42
+# PASS TC18_STREAM_7 | expected= 56 actual = 56
+# PASS TC18_STREAM_8 | expected= 72 actual = 72
+# PASS TC18_STREAM_9 | expected= 90 actual = 90
+# PASS TC18_STREAM_10 | expected= 110 actual = 110
+# ===== PE TEST SUMMARY =====
+# TEST GROUPS: 18
+# TOTAL CHECKS: 42
+# PASSED: 42
+# FAILED: 0
+# ALL PE TESTS PASSED
+# ** Note: $finish    : sim/unit/tb_pe.sv(140)
+#    Time: 426 ns  Iteration: 0  Instance: /tb_pe
+# Break at sim/unit/tb_pe.sv line 140
+# Stopped at sim/unit/tb_pe.sv line 140
+#  quit -f
+# End time: 10:47:19 on Dec 24,2026, Elapsed time: 0:00:05
+# Errors: 0, Warnings: 0
