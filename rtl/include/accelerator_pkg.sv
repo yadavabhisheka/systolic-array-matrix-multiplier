@@ -50,5 +50,32 @@ localparam logic[7:0]REG_ERR_CODE = 8'h1C;
 localparam logic[7:0]REG_CYCLE_CNT = 8'h20;
 localparam logic[7:0]REG_RELU_CTRL = 8'h24;
 
+//7. AXI4-Lite Bus Constants
+localparam int AXIL_ADDR_W = 6;
+localparam int AXIL_DATA_W = 32;
+localparam int AXIL_STRB_W = AXIL_DATA_W/8;
+localparam logic [1:0]AXIL_RESP_OKAY = 2'b00;
+localparam logic [1:0]AXIL_RESP_SLVERR = 2'b10 ;
+
+//8. Address & Tile-Ined Width Constants
+localparam int BRAM_ADDR_W = 9;
+localparam int TILE_ID_W = 8;
+localparam int C_TILE_ID_W = 5;
+localparam int NUM_TILES_W = 9;
+
+//9. REG_CTRL(0x00)Bit-Position Constants
+localparam int CTRL_START_BIT = 0;
+localparam int CTRL_SOFT_RST_BIT = 1;
+localparam int CTRL_CLEAR_ACCUM_BIT = 2;
+localparam int CTRL_IS_LAST_K_BIT = 3;
+localparam int CTRL_LOAD_PHASE_BIT = 4;
+localparam int CTRL_BANK_SEL_BIT = 5;
+
+//10. REG_STATUS (0x04) & REG_RELU_CTRL (0x24)Bit-Position Constants
+localparam int STATUS_IDLE_BIT = 0;
+localparam int STATUS_BUSY_BIT = 1;
+localparam int STATUS_DONE_BIT = 2;
+localparam int STATUS_ERR_BIT = 3;
+localparam int RELU_EN_BIT = 0;
 
 endpackage : accelerator_pkg
