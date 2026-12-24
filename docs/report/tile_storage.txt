@@ -1,0 +1,269 @@
+# vsim -c -voptargs="+acc" work.tb_tile_storage -do "run -all; quit -f" 
+# Start time: 07:04:52 on Dec 24,2026
+# ** Note: (vsim-3813) Design is being optimized due to module recompilation...
+# //  Questa Sim-64
+# //  Version 2021.1 win64 Jan 19 2021
+# //
+# //  Copyright 1991-2021 Mentor Graphics Corporation
+# //  All Rights Reserved.
+# //
+# //  QuestaSim and its associated documentation contain trade
+# //  secrets and commercial or financial information that are the property of
+# //  Mentor Graphics Corporation and are privileged, confidential,
+# //  and exempt from disclosure under the Freedom of Information Act,
+# //  5 U.S.C. Section 552. Furthermore, this information
+# //  is prohibited from disclosure under the Trade Secrets Act,
+# //  18 U.S.C. Section 1905.
+# //
+# Loading sv_std.std
+# Loading work.accelerator_pkg(fast)
+# Loading work.tile_storage_txn_sv_unit(fast)
+# Loading work.tb_tile_storage(fast)
+# Loading work.tile_storage_if(fast__2)
+# Loading work.tile_storage_sv_unit(fast)
+# Loading work.tile_storage(fast)
+# Loading work.tile_storage_if(fast)
+# run -all
+# 
+# ______________________________________
+#           TILE STORAGE TEST           
+# ______________________________________
+# 
+# ______________________________________
+#        TILE STORAGE ENVIRONMENT       
+# ______________________________________
+# 
+# ______________________________________
+#        GENERATOR STARTED              
+# ______________________________________
+# 
+# [TC1] WRITE ADDRESS ZERO
+# 
+# [TC2] WRITE ADDRESS 511
+# 
+# [TC3] WRITE SAME ADDRESS TWICE
+# 
+# [TC4] BACK-TO-BACK A WRITES
+# 
+# [TC5] BACK-TO-BACK B WRITES
+# 
+# [TC6] READ IMMEDIATELY AFTER WRITE
+# 
+# [TC7] READ ENABLE ZERO
+# 
+# [TC8] SIMULTANEOUS A AND B READS
+# 
+# [TC9] SIMULTANEOUS WRITE AND READ
+# 
+# [TC10] C READ AND WRITE TOGETHER
+# 
+# [TC11] READ AND WRITE DIFFERENT ADDRESSES
+# 
+# [TC12] SIGNED C DATA
+# 
+# [TC13] RANDOM ADDRESSES AND DATA
+# [TC13] Random testing completed
+# 
+# [TC14] READ FROM UNWRITTEN ADDRESS
+# 
+# [GENERATOR] All test cases generated
+# [GENERATOR] Stop command sent to Driver
+# [DRIVER] Starting
+# [PASS] A CACHE READ | Address = 0
+# [PASS] B CACHE READ | Address = 511
+# [PASS] A CACHE READ | Address = 10
+# [PASS] A CACHE READ | Address = 20
+# [PASS] A CACHE READ | Address = 21
+# [PASS] B CACHE READ | Address = 30
+# [PASS] B CACHE READ | Address = 31
+# [PASS] A CACHE READ | Address = 40
+# [PASS] A CACHE READ | Address = 50
+# [PASS] A CACHE READ | Address = 60
+# [PASS] B CACHE READ | Address = 60
+# [PASS] A CACHE READ | Address = 60
+# [PASS] B CACHE READ | Address = 70
+# [PASS] A CACHE READ | Address = 70
+# [PASS] C CACHE READ | Address = 80
+# [PASS] C CACHE READ | Address = 80
+# [PASS] A CACHE READ | Address = 90
+# [PASS] C CACHE READ | Address = 100
+# [PASS] C CACHE READ | Address = 101
+# [SKIP] B CACHE READ from unwritten address 171
+# [SKIP] C CACHE READ from unwritten address 4
+# [SKIP] A CACHE READ from unwritten address 202
+# [SKIP] C CACHE READ from unwritten address 411
+# [SKIP] A CACHE READ from unwritten address 105
+# [SKIP] C CACHE READ from unwritten address 408
+# [SKIP] B CACHE READ from unwritten address 341
+# [SKIP] C CACHE READ from unwritten address 473
+# [SKIP] A CACHE READ from unwritten address 193
+# [SKIP] B CACHE READ from unwritten address 202
+# [SKIP] B CACHE READ from unwritten address 67
+# [SKIP] A CACHE READ from unwritten address 162
+# [SKIP] A CACHE READ from unwritten address 398
+# [SKIP] C CACHE READ from unwritten address 316
+# [SKIP] A CACHE READ from unwritten address 281
+# [SKIP] A CACHE READ from unwritten address 194
+# [SKIP] B CACHE READ from unwritten address 173
+# [SKIP] A CACHE READ from unwritten address 437
+# [SKIP] A CACHE READ from unwritten address 30
+# [SKIP] B CACHE READ from unwritten address 45
+# [SKIP] C CACHE READ from unwritten address 153
+# [SKIP] A CACHE READ from unwritten address 12
+# [SKIP] C CACHE READ from unwritten address 330
+# [SKIP] A CACHE READ from unwritten address 12
+# [SKIP] B CACHE READ from unwritten address 465
+# [SKIP] C CACHE READ from unwritten address 245
+# [SKIP] A CACHE READ from unwritten address 300
+# [SKIP] A CACHE READ from unwritten address 116
+# [SKIP] B CACHE READ from unwritten address 341
+# [SKIP] C CACHE READ from unwritten address 344
+# [SKIP] A CACHE READ from unwritten address 234
+# [SKIP] C CACHE READ from unwritten address 371
+# [SKIP] B CACHE READ from unwritten address 94
+# [SKIP] C CACHE READ from unwritten address 310
+# [SKIP] C CACHE READ from unwritten address 85
+# [SKIP] B CACHE READ from unwritten address 429
+# [SKIP] C CACHE READ from unwritten address 347
+# [SKIP] A CACHE READ from unwritten address 209
+# [SKIP] B CACHE READ from unwritten address 47
+# [SKIP] C CACHE READ from unwritten address 403
+# [SKIP] A CACHE READ from unwritten address 247
+# [SKIP] C CACHE READ from unwritten address 367
+# [SKIP] A CACHE READ from unwritten address 204
+# [SKIP] B CACHE READ from unwritten address 147
+# [PASS] C CACHE READ | Address = 340
+# [SKIP] A CACHE READ from unwritten address 392
+# [SKIP] C CACHE READ from unwritten address 124
+# [SKIP] A CACHE READ from unwritten address 381
+# [SKIP] B CACHE READ from unwritten address 332
+# [SKIP] C CACHE READ from unwritten address 345
+# [SKIP] C CACHE READ from unwritten address 122
+# [SKIP] A CACHE READ from unwritten address 509
+# [SKIP] C CACHE READ from unwritten address 411
+# [SKIP] A CACHE READ from unwritten address 64
+# [SKIP] B CACHE READ from unwritten address 508
+# [SKIP] C CACHE READ from unwritten address 146
+# [SKIP] B CACHE READ from unwritten address 134
+# [SKIP] C CACHE READ from unwritten address 189
+# [SKIP] A CACHE READ from unwritten address 437
+# [SKIP] C CACHE READ from unwritten address 397
+# [SKIP] C CACHE READ from unwritten address 345
+# [SKIP] A CACHE READ from unwritten address 283
+# [SKIP] B CACHE READ from unwritten address 338
+# [SKIP] A CACHE READ from unwritten address 204
+# [SKIP] C CACHE READ from unwritten address 327
+# [SKIP] A CACHE READ from unwritten address 55
+# [SKIP] C CACHE READ from unwritten address 1
+# [SKIP] B CACHE READ from unwritten address 3
+# [SKIP] A CACHE READ from unwritten address 475
+# [SKIP] B CACHE READ from unwritten address 133
+# [SKIP] C CACHE READ from unwritten address 121
+# [SKIP] C CACHE READ from unwritten address 482
+# [SKIP] A CACHE READ from unwritten address 474
+# [SKIP] A CACHE READ from unwritten address 139
+# [SKIP] B CACHE READ from unwritten address 32
+# [SKIP] C CACHE READ from unwritten address 480
+# [SKIP] C CACHE READ from unwritten address 87
+# [SKIP] B CACHE READ from unwritten address 424
+# [SKIP] C CACHE READ from unwritten address 437
+# [SKIP] C CACHE READ from unwritten address 330
+# [SKIP] A CACHE READ from unwritten address 37
+# [SKIP] C CACHE READ from unwritten address 145
+# [SKIP] A CACHE READ from unwritten address 357
+# [SKIP] C CACHE READ from unwritten address 504
+# [SKIP] A CACHE READ from unwritten address 389
+# [SKIP] C CACHE READ from unwritten address 342
+# [SKIP] B CACHE READ from unwritten address 55
+# [SKIP] C CACHE READ from unwritten address 336
+# [SKIP] A CACHE READ from unwritten address 131
+# [SKIP] A CACHE READ from unwritten address 4
+# [SKIP] B CACHE READ from unwritten address 221
+# [SKIP] C CACHE READ from unwritten address 108
+# [SKIP] A CACHE READ from unwritten address 321
+# [SKIP] B CACHE READ from unwritten address 381
+# [SKIP] C CACHE READ from unwritten address 291
+# [SKIP] A CACHE READ from unwritten address 432
+# [SKIP] C CACHE READ from unwritten address 284
+# [SKIP] B CACHE READ from unwritten address 379
+# [SKIP] C CACHE READ from unwritten address 341
+# [SKIP] C CACHE READ from unwritten address 331
+# [SKIP] A CACHE READ from unwritten address 64
+# [SKIP] B CACHE READ from unwritten address 251
+# [PASS] A CACHE READ | Address = 239
+# [SKIP] A CACHE READ from unwritten address 433
+# [SKIP] B CACHE READ from unwritten address 503
+# [SKIP] C CACHE READ from unwritten address 270
+# [SKIP] C CACHE READ from unwritten address 286
+# [SKIP] A CACHE READ from unwritten address 426
+# [SKIP] B CACHE READ from unwritten address 94
+# [SKIP] A CACHE READ from unwritten address 84
+# [SKIP] B CACHE READ from unwritten address 209
+# [SKIP] C CACHE READ from unwritten address 140
+# [PASS] A CACHE READ | Address = 276
+# [SKIP] C CACHE READ from unwritten address 76
+# [SKIP] A CACHE READ from unwritten address 416
+# [SKIP] B CACHE READ from unwritten address 131
+# [SKIP] A CACHE READ from unwritten address 174
+# [SKIP] B CACHE READ from unwritten address 407
+# [SKIP] B CACHE READ from unwritten address 200
+# [SKIP] B CACHE READ from unwritten address 80
+# [SKIP] C CACHE READ from unwritten address 500
+# [SKIP] A CACHE READ from unwritten address 134
+# [SKIP] C CACHE READ from unwritten address 164
+# [SKIP] B CACHE READ from unwritten address 144
+# [SKIP] C CACHE READ from unwritten address 409
+# [SKIP] B CACHE READ from unwritten address 124
+# [SKIP] B CACHE READ from unwritten address 282
+# [SKIP] C CACHE READ from unwritten address 323
+# [SKIP] A CACHE READ from unwritten address 450
+# [SKIP] A CACHE READ from unwritten address 498
+# [SKIP] B CACHE READ from unwritten address 35
+# [SKIP] B CACHE READ from unwritten address 29
+# [SKIP] C CACHE READ from unwritten address 352
+# [PASS] A CACHE READ | Address = 276
+# [SKIP] B CACHE READ from unwritten address 391
+# [SKIP] C CACHE READ from unwritten address 1
+# [SKIP] A CACHE READ from unwritten address 277
+# [SKIP] C CACHE READ from unwritten address 153
+# [SKIP] A CACHE READ from unwritten address 429
+# [SKIP] C CACHE READ from unwritten address 51
+# [SKIP] A CACHE READ from unwritten address 294
+# [SKIP] A CACHE READ from unwritten address 297
+# [PASS] B CACHE READ | Address = 321
+# [SKIP] A CACHE READ from unwritten address 296
+# [SKIP] B CACHE READ from unwritten address 138
+# [PASS] C CACHE READ | Address = 344
+# [SKIP] B CACHE READ from unwritten address 135
+# [SKIP] C CACHE READ from unwritten address 440
+# [SKIP] A CACHE READ from unwritten address 419
+# [SKIP] B CACHE READ from unwritten address 284
+# [PASS] A CACHE READ | Address = 198
+# [SKIP] A CACHE READ from unwritten address 106
+# [SKIP] A CACHE READ from unwritten address 500
+# [DRIVER] Received stop command
+# [DRIVER] Driving completed
+# [SKIP] B CACHE READ from unwritten address 500
+# [SKIP] C CACHE READ from unwritten address 500
+# [ENVIRONMENT] Test execution completed
+# [MONITOR] Monitoring completed
+# [SCOREBOARD] Received stop command
+# [SCOREBOARD] Checking completed
+# 
+# ______________________________________
+#        TILE STORAGE SCOREBOARD        
+# ______________________________________
+# Total Checks  : 26
+# Errors        : 0
+# Skipped Reads : 148
+# --------------------------------------
+# RESULT : PASS
+# ______________________________________
+# 
+# [TEST] All test sequences completed
+# [TEST] Test execution finished
+# [TB] Simulation finished
+# ** Note: $finish    : tb/tb_tile_storage.sv(58)
+#    Time: 1401 ps  Iteration: 0  Instance: /tb_tile_storage
+# End time: 07:05:07 on Dec 24,2026, Elapsed time: 0:00:15
+# Errors: 0, Warnings: 0

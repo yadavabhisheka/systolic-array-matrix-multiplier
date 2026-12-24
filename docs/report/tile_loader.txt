@@ -1,0 +1,65 @@
+# vsim -c -voptargs="+acc" work.tb_tile_loader -do "run -all; quit -f" 
+# Start time: 07:52:25 on Dec 24,2026
+# ** Note: (vsim-3812) Design is being optimized...
+# ** Note: (vopt-143) Recognized 1 FSM in module "tile_loader_skew(fast)".
+# //  Questa Sim-64
+# //  Version 2021.1 win64 Jan 19 2021
+# //
+# //  Copyright 1991-2021 Mentor Graphics Corporation
+# //  All Rights Reserved.
+# //
+# //  QuestaSim and its associated documentation contain trade
+# //  secrets and commercial or financial information that are the property of
+# //  Mentor Graphics Corporation and are privileged, confidential,
+# //  and exempt from disclosure under the Freedom of Information Act,
+# //  5 U.S.C. Section 552. Furthermore, this information
+# //  is prohibited from disclosure under the Trade Secrets Act,
+# //  18 U.S.C. Section 1905.
+# //
+# Loading sv_std.std
+# Loading work.accelerator_pkg(fast)
+# Loading work.accelerator_pkg_sv_unit(fast)
+# Loading work.tb_tile_loader(fast)
+# Loading work.tile_loader_if(fast__2)
+# Loading work.tile_loader_skew(fast)
+# Loading work.tile_loader_if(fast)
+# run -all
+# ________________________________________________
+#                 TILE LOADER TEST                
+# ________________________________________________
+# ________________________________________________
+#               TILE LOADER ENVIRONMENT           
+# ________________________________________________
+# ________________________________________________
+#               TILE LOADER GENERATOR             
+# ________________________________________________
+# ________________________________________________
+#            GENERATION COMPLETED                 
+# ________________________________________________
+# ________________________________________________
+#               TILE LOADER DRIVER                
+# ________________________________________________
+# ________________________________________________
+#               TILE LOADER MONITOR               
+# ________________________________________________
+# ________________________________________________
+#              TILE LOADER SCOREBOARD             
+# ________________________________________________
+# Driver completed
+# Monitor completed
+# ________________________________________________
+#              TILE LOADER SCOREBOARD             
+# ________________________________________________
+# PASS COUNT  = 85
+# ERROR COUNT = 0
+# ________________________________________________
+# ________________________________________________
+#           TILE LOADER VERIFICATION DONE         
+# ________________________________________________
+# ________________________________________________
+#              SIMULATION FINISHED                
+# ________________________________________________
+# ** Note: $finish    : tb/tb_tile_loader.sv(84)
+#    Time: 855 ns  Iteration: 4  Instance: /tb_tile_loader
+# End time: 07:52:39 on Dec 24,2026, Elapsed time: 0:00:14
+# Errors: 0, Warnings: 0
