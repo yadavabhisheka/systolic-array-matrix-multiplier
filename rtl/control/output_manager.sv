@@ -79,7 +79,7 @@ always_ff @( posedge clk ) begin
                 end
             end
         
-        if (c_valid_out[TILE_N-1] && (row_cnt[TILE_N-1] == 3'd3)) begin
+        if (c_valid_out[TILE_N-1] && (row_cnt[TILE_N-1] == (valid_m - 3'd1))) begin
                         elem_idx <= 4'd0;
                         state    <= clear_accum ? OM_WRITE : OM_READ;
                     end

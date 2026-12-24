@@ -11,12 +11,63 @@ Makefile
 *.obj
 *.out
 
-# ---- Python (for your pyhton implementation folder, later use) ----
+# ---- Python (for your python implementation folder, later use) ----
 __pycache__/
 *.pyc
 *.pyo
 .venv/
 venv/
+
+# ---- Verilator ----
+obj_dir/
+*.vcd
+*.fst
+*.fst.hier
+*.dat
+
+# ---- QuestaSim / ModelSim ----
+work/
+transcript
+*.wlf
+*.vstf
+*.ucdb
+*.mpf
+*.cr.mti
+*.qdb
+*.qpg
+*.qtl
+vsim.dbg
+vsim_stacktrace.vstf
+covhtmlreport/
+qrun.out/
+
+# ---- Vivado / Vitis ----
+*.jou
+*.log
+*.str
+*.backup.jou
+*.backup.log
+*.dcp
+*.bit
+*.bin
+*.xsa
+*.ltx
+*.pb
+*.wdb
+*.wcfg
+.Xil/
+*.cache/
+*.hw/
+*.ip_user_files/
+*.runs/
+*.sim/
+*.srcs/
+*.gen/
+*.xpr
+*.hbs/
+xsim.dir/
+webtalk*
+usage_statistics_webtalk.*
 
 # ---- Editor / OS junk ----
 .vscode/

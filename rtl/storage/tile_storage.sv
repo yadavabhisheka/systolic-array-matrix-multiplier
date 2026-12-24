@@ -26,26 +26,26 @@ output acc_t c_rd_data
 );
 
 (*ram_style = "block"*)
-logic [TILE_M*TILE_K*DATA_W-1:0]a_cache[0:511];
+logic [TILE_M*TILE_K*DATA_W-1:0]a_cache[0:511];// 512 entries of TILE_M*TILE_K*DATA_W bits each
 
 (*ram_style = "block"*)
-logic [TILE_M*TILE_K*DATA_W-1:0]b_cache[0:511];
+logic [TILE_M*TILE_K*DATA_W-1:0]b_cache[0:511];// 512 entries of TILE_M*TILE_K*DATA_W bits each
 
 (*ram_style = "block"*)
-acc_t c_cache[0:511];
+acc_t c_cache[0:511];// 512 entries of acc_t bits each
 
 always_ff @( posedge clk ) begin : sync_write
-    if(wr_en && (wr_target == TARGET_A)) a_cache[wr_addr] <= wr_data;
+    if(wr_en && (wr_target == TARGET_A)) a_cache[wr_addr] <= wr_data;//write data to A cache when wr_en is asserted and wr_target is TARGET_A
     
-    if(wr_en && (wr_target == TARGET_B)) b_cache[wr_addr] <= wr_data;
+    if(wr_en && (wr_target == TARGET_B)) b_cache[wr_addr] <= wr_data;//write data to B cache when wr_en is asserted and wr_target is TARGET_B
 
     
-    if(c_wr_en) c_cache[c_wr_addr] <= c_wr_data;
+    if(c_wr_en) c_cache[c_wr_addr] <= c_wr_data;//write data to C cache when c_wr_en is asserted
 end
 
 always_ff @( posedge clk ) begin : sync_read
-    if(a_rd_en) a_rd_data <= a_cache[a_rd_addr];
-    if(b_rd_en) b_rd_data <= b_cache[b_rd_addr];
-    if(c_rd_en) c_rd_data <= c_cache[c_rd_addr];
+    if(a_rd_en) a_rd_data <= a_cache[a_rd_addr];//write data from A cache when a_rd_en is asserted
+    if(b_rd_en) b_rd_data <= b_cache[b_rd_addr];//write data from B cache when b_rd_en is asserted
+    if(c_rd_en) c_rd_data <= c_cache[c_rd_addr];//write data from C cache when c_rd_en is asserted
 end
 endmodule:tile_storage
