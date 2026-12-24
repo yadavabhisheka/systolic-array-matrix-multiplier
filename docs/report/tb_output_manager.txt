@@ -1,0 +1,150 @@
+# vsim -c work.tb_output_manager -do "run -all; quit -f" 
+# Start time: 10:12:14 on Dec 24,2026
+# ** Note: (vsim-3812) Design is being optimized...
+# //  Questa Sim-64
+# //  Version 2021.1 win64 Jan 19 2021
+# //
+# //  Copyright 1991-2021 Mentor Graphics Corporation
+# //  All Rights Reserved.
+# //
+# //  QuestaSim and its associated documentation contain trade
+# //  secrets and commercial or financial information that are the property of
+# //  Mentor Graphics Corporation and are privileged, confidential,
+# //  and exempt from disclosure under the Freedom of Information Act,
+# //  5 U.S.C. Section 552. Furthermore, this information
+# //  is prohibited from disclosure under the Trade Secrets Act,
+# //  18 U.S.C. Section 1905.
+# //
+# Loading sv_std.std
+# Loading work.accelerator_pkg(fast)
+# Loading work.relu_unit_sv_unit(fast)
+# Loading work.output_manager_sv_unit(fast)
+# Loading work.tb_output_manager_sv_unit(fast)
+# Loading work.tb_output_manager(fast)
+# run -all
+# --------------------------------------
+# OUTPUT MANAGER TESTBENCH STARTED
+# --------------------------------------
+# 
+# OM_TC01: RESET AND IDLE
+# PASS: Output manager is idle after reset
+# 
+# OM_TC02: SKEWED COLUMN BEAT CAPTURE
+# PASS: C[0][0] Expected=100 Actual=100
+# PASS: C[0][1] Expected=101 Actual=101
+# PASS: C[0][2] Expected=102 Actual=102
+# PASS: C[0][3] Expected=103 Actual=103
+# PASS: C[1][0] Expected=110 Actual=110
+# PASS: C[1][1] Expected=111 Actual=111
+# PASS: C[1][2] Expected=112 Actual=112
+# PASS: C[1][3] Expected=113 Actual=113
+# PASS: C[2][0] Expected=120 Actual=120
+# PASS: C[2][1] Expected=121 Actual=121
+# PASS: C[2][2] Expected=122 Actual=122
+# PASS: C[2][3] Expected=123 Actual=123
+# PASS: C[3][0] Expected=130 Actual=130
+# PASS: C[3][1] Expected=131 Actual=131
+# PASS: C[3][2] Expected=132 Actual=132
+# PASS: C[3][3] Expected=133 Actual=133
+# 
+# OM_TC03: FIRST K ACCUMULATION
+# PASS: C[0][0] Expected=10 Actual=10
+# PASS: C[0][1] Expected=11 Actual=11
+# PASS: C[0][2] Expected=12 Actual=12
+# PASS: C[0][3] Expected=13 Actual=13
+# PASS: C[1][0] Expected=20 Actual=20
+# PASS: C[1][1] Expected=21 Actual=21
+# PASS: C[1][2] Expected=22 Actual=22
+# PASS: C[1][3] Expected=23 Actual=23
+# PASS: C[2][0] Expected=30 Actual=30
+# PASS: C[2][1] Expected=31 Actual=31
+# PASS: C[2][2] Expected=32 Actual=32
+# PASS: C[2][3] Expected=33 Actual=33
+# PASS: C[3][0] Expected=40 Actual=40
+# PASS: C[3][1] Expected=41 Actual=41
+# PASS: C[3][2] Expected=42 Actual=42
+# PASS: C[3][3] Expected=43 Actual=43
+# 
+# OM_TC04: MULTI-K READ MODIFY WRITE
+# PASS: C[0][0] Expected=30 Actual=30
+# PASS: C[0][1] Expected=32 Actual=32
+# PASS: C[0][2] Expected=34 Actual=34
+# PASS: C[0][3] Expected=36 Actual=36
+# PASS: C[1][0] Expected=50 Actual=50
+# PASS: C[1][1] Expected=52 Actual=52
+# PASS: C[1][2] Expected=54 Actual=54
+# PASS: C[1][3] Expected=56 Actual=56
+# PASS: C[2][0] Expected=70 Actual=70
+# PASS: C[2][1] Expected=72 Actual=72
+# PASS: C[2][2] Expected=74 Actual=74
+# PASS: C[2][3] Expected=76 Actual=76
+# PASS: C[3][0] Expected=90 Actual=90
+# PASS: C[3][1] Expected=92 Actual=92
+# PASS: C[3][2] Expected=94 Actual=94
+# PASS: C[3][3] Expected=96 Actual=96
+# 
+# OM_TC05: RELU NOT LAST K
+# PASS: C[0][0] Expected=-50 Actual=-50
+# PASS: C[0][1] Expected=-49 Actual=-49
+# PASS: C[0][2] Expected=-48 Actual=-48
+# PASS: C[0][3] Expected=-47 Actual=-47
+# PASS: C[1][0] Expected=-40 Actual=-40
+# PASS: C[1][1] Expected=-39 Actual=-39
+# PASS: C[1][2] Expected=-38 Actual=-38
+# PASS: C[1][3] Expected=-37 Actual=-37
+# PASS: C[2][0] Expected=-30 Actual=-30
+# PASS: C[2][1] Expected=-29 Actual=-29
+# PASS: C[2][2] Expected=-28 Actual=-28
+# PASS: C[2][3] Expected=-27 Actual=-27
+# PASS: C[3][0] Expected=-20 Actual=-20
+# PASS: C[3][1] Expected=-19 Actual=-19
+# PASS: C[3][2] Expected=-18 Actual=-18
+# PASS: C[3][3] Expected=-17 Actual=-17
+# 
+# OM_TC06: RELU ON LAST K
+# PASS: C[0][0] Expected=0 Actual=0
+# PASS: C[0][1] Expected=0 Actual=0
+# PASS: C[0][2] Expected=0 Actual=0
+# PASS: C[0][3] Expected=0 Actual=0
+# PASS: C[1][0] Expected=0 Actual=0
+# PASS: C[1][1] Expected=0 Actual=0
+# PASS: C[1][2] Expected=0 Actual=0
+# PASS: C[1][3] Expected=0 Actual=0
+# PASS: C[2][0] Expected=0 Actual=0
+# PASS: C[2][1] Expected=0 Actual=0
+# PASS: C[2][2] Expected=0 Actual=0
+# PASS: C[2][3] Expected=0 Actual=0
+# PASS: C[3][0] Expected=0 Actual=0
+# PASS: C[3][1] Expected=0 Actual=0
+# PASS: C[3][2] Expected=0 Actual=0
+# PASS: C[3][3] Expected=0 Actual=0
+# 
+# OM_TC07: EDGE MASKING
+# PASS: C[0][0] Expected=30 Actual=30
+# PASS: C[0][1] Expected=31 Actual=31
+# PASS: C[0][2] Expected=32 Actual=32
+# PASS: C[0][3] Expected=0 Actual=0
+# PASS: C[1][0] Expected=40 Actual=40
+# PASS: C[1][1] Expected=41 Actual=41
+# PASS: C[1][2] Expected=42 Actual=42
+# PASS: C[1][3] Expected=0 Actual=0
+# PASS: C[2][0] Expected=0 Actual=0
+# PASS: C[2][1] Expected=0 Actual=0
+# PASS: C[2][2] Expected=0 Actual=0
+# PASS: C[2][3] Expected=0 Actual=0
+# PASS: C[3][0] Expected=0 Actual=0
+# PASS: C[3][1] Expected=0 Actual=0
+# PASS: C[3][2] Expected=0 Actual=0
+# PASS: C[3][3] Expected=0 Actual=0
+# 
+# --------------------------------------
+# OUTPUT MANAGER TEST SUMMARY
+# --------------------------------------
+# TOTAL PASSED CHECKS = 97
+# TOTAL FAILED CHECKS = 0
+# FINAL RESULT: ALL TESTS PASSED
+# --------------------------------------
+# ** Note: $finish    : ./sim/unit/tb_output_manager.sv(328)
+#    Time: 1730 ns  Iteration: 1  Instance: /tb_output_manager
+# End time: 10:12:19 on Dec 24,2026, Elapsed time: 0:00:05
+# Errors: 0, Warnings: 0

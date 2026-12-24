@@ -1,0 +1,182 @@
+# vsim -c work.tb_compute_top -do "run -all; quit -f" 
+# Start time: 10:09:43 on Dec 24,2026
+# ** Note: (vsim-3813) Design is being optimized due to module recompilation...
+# //  Questa Sim-64
+# //  Version 2021.1 win64 Jan 19 2021
+# //
+# //  Copyright 1991-2021 Mentor Graphics Corporation
+# //  All Rights Reserved.
+# //
+# //  QuestaSim and its associated documentation contain trade
+# //  secrets and commercial or financial information that are the property of
+# //  Mentor Graphics Corporation and are privileged, confidential,
+# //  and exempt from disclosure under the Freedom of Information Act,
+# //  5 U.S.C. Section 552. Furthermore, this information
+# //  is prohibited from disclosure under the Trade Secrets Act,
+# //  18 U.S.C. Section 1905.
+# //
+# Loading sv_std.std
+# Loading work.accelerator_pkg(fast)
+# Loading work.relu_unit_sv_unit(fast)
+# Loading work.output_manager_sv_unit(fast)
+# Loading work.pe_sv_unit(fast)
+# Loading work.systolic_array_sv_unit(fast)
+# Loading work.tile_loader_skew_sv_unit(fast)
+# Loading work.tile_storage_sv_unit(fast)
+# Loading work.compute_storage_top_sv_unit(fast)
+# Loading work.tb_compute_top(fast)
+# Loading work.compute_if(fast)
+# run -all
+# ========================================================
+# [TEST] Starting tb_compute_top (20 random tiles)
+# ========================================================
+# [DRV] Reset complete at t=65000
+# [GEN] Finished generating all directed + 20 random transactions.
+# [65000] [DRV] Driving [ID_SANITY] bank=0 a_id=0 b_id=0 c_id=0 | dims=(4x4x4) | clr=1 last_k=1 relu=0
+# [105000] [DRV] ID_SANITY: pulsing start_tile
+# [405000] [DRV] ID_SANITY: saw ST_DONE
+# [595000] [DRV] Driving [EXTREMES_RELU_OFF] bank=0 a_id=1 b_id=1 c_id=1 | dims=(4x4x4) | clr=1 last_k=1 relu=0
+# [635000] [DRV] EXTREMES_RELU_OFF: pulsing start_tile
+# [SCB] PASS  tile #1 (c_tile_id=0 | dims=4x4x4 | relu=0)
+# [935000] [DRV] EXTREMES_RELU_OFF: saw ST_DONE
+# [1125000] [DRV] Driving [EXTREMES_RELU_ON] bank=0 a_id=1 b_id=1 c_id=2 | dims=(4x4x4) | clr=1 last_k=1 relu=1
+# [1165000] [DRV] EXTREMES_RELU_ON: pulsing start_tile
+# [SCB] PASS  tile #2 (c_tile_id=1 | dims=4x4x4 | relu=0)
+# [1465000] [DRV] EXTREMES_RELU_ON: saw ST_DONE
+# [1655000] [DRV] Driving [MULTI_K_0] bank=0 a_id=0 b_id=0 c_id=3 | dims=(4x4x4) | clr=1 last_k=0 relu=1
+# [1695000] [DRV] MULTI_K_0: pulsing start_tile
+# [SCB] PASS  tile #3 (c_tile_id=2 | dims=4x4x4 | relu=1)
+# [1995000] [DRV] MULTI_K_0: saw ST_DONE
+# [SCB] Accumulating intermediate K-chunk c_tile_id=3 (clr=1, last_k=0)
+# [2015000] [DRV] Driving [MULTI_K_1] bank=1 a_id=1 b_id=1 c_id=3 | dims=(4x4x4) | clr=0 last_k=0 relu=1
+# [2055000] [DRV] MULTI_K_1: pulsing start_tile
+# [2515000] [DRV] MULTI_K_1: saw ST_DONE
+# [SCB] Accumulating intermediate K-chunk c_tile_id=3 (clr=0, last_k=0)
+# [2535000] [DRV] Driving [MULTI_K_2] bank=0 a_id=2 b_id=2 c_id=3 | dims=(4x4x4) | clr=0 last_k=0 relu=1
+# [2575000] [DRV] MULTI_K_2: pulsing start_tile
+# [3035000] [DRV] MULTI_K_2: saw ST_DONE
+# [SCB] Accumulating intermediate K-chunk c_tile_id=3 (clr=0, last_k=0)
+# [3055000] [DRV] Driving [MULTI_K_3] bank=1 a_id=3 b_id=3 c_id=3 | dims=(4x4x4) | clr=0 last_k=1 relu=1
+# [3095000] [DRV] MULTI_K_3: pulsing start_tile
+# [3555000] [DRV] MULTI_K_3: saw ST_DONE
+# [3745000] [DRV] Driving [EDGE_3x2x1] bank=0 a_id=77 b_id=144 c_id=4 | dims=(3x2x1) | clr=1 last_k=1 relu=0
+# [3785000] [DRV] EDGE_3x2x1: pulsing start_tile
+# [SCB] PASS  tile #4 (c_tile_id=3 | dims=4x4x4 | relu=1)
+# [4075000] [DRV] EDGE_3x2x1: saw ST_DONE
+# [4265000] [DRV] Driving [EDGE_1x4x3] bank=0 a_id=109 b_id=140 c_id=5 | dims=(1x4x3) | clr=1 last_k=1 relu=0
+# [4305000] [DRV] EDGE_1x4x3: pulsing start_tile
+# [SCB] PASS  tile #5 (c_tile_id=4 | dims=3x2x1 | relu=0)
+# [4575000] [DRV] EDGE_1x4x3: saw ST_DONE
+# [4765000] [DRV] Driving [EDGE_2x3x2] bank=0 a_id=34 b_id=71 c_id=6 | dims=(2x3x2) | clr=1 last_k=1 relu=0
+# [4805000] [DRV] EDGE_2x3x2: pulsing start_tile
+# [SCB] PASS  tile #6 (c_tile_id=5 | dims=1x4x3 | relu=0)
+# [5085000] [DRV] EDGE_2x3x2: saw ST_DONE
+# [5275000] [DRV] Driving [MULTI_C_T10_K0] bank=0 a_id=186 b_id=205 c_id=10 | dims=(4x4x4) | clr=1 last_k=0 relu=0
+# [5315000] [DRV] MULTI_C_T10_K0: pulsing start_tile
+# [SCB] PASS  tile #7 (c_tile_id=6 | dims=2x3x2 | relu=0)
+# [5615000] [DRV] MULTI_C_T10_K0: saw ST_DONE
+# [SCB] Accumulating intermediate K-chunk c_tile_id=10 (clr=1, last_k=0)
+# [5635000] [DRV] Driving [MULTI_C_T11_K0] bank=0 a_id=123 b_id=114 c_id=11 | dims=(4x4x4) | clr=1 last_k=0 relu=0
+# [5675000] [DRV] MULTI_C_T11_K0: pulsing start_tile
+# [5975000] [DRV] MULTI_C_T11_K0: saw ST_DONE
+# [SCB] Accumulating intermediate K-chunk c_tile_id=11 (clr=1, last_k=0)
+# [5995000] [DRV] Driving [MULTI_C_T10_K1] bank=1 a_id=25 b_id=32 c_id=10 | dims=(4x4x4) | clr=0 last_k=1 relu=0
+# [6035000] [DRV] MULTI_C_T10_K1: pulsing start_tile
+# [6495000] [DRV] MULTI_C_T10_K1: saw ST_DONE
+# [6685000] [DRV] Driving [MULTI_C_T11_K1] bank=1 a_id=96 b_id=123 c_id=11 | dims=(4x4x4) | clr=0 last_k=1 relu=0
+# [6725000] [DRV] MULTI_C_T11_K1: pulsing start_tile
+# [SCB] PASS  tile #8 (c_tile_id=10 | dims=4x4x4 | relu=0)
+# [7185000] [DRV] MULTI_C_T11_K1: saw ST_DONE
+# [7375000] [DRV] Driving [RAND] bank=0 a_id=85 b_id=111 c_id=5 | dims=(3x4x4) | clr=1 last_k=1 relu=0
+# [7415000] [DRV] RAND: pulsing start_tile
+# [SCB] PASS  tile #9 (c_tile_id=11 | dims=4x4x4 | relu=0)
+# [7705000] [DRV] RAND: saw ST_DONE
+# [7895000] [DRV] Driving [RAND] bank=1 a_id=65 b_id=121 c_id=31 | dims=(4x1x3) | clr=1 last_k=1 relu=0
+# [7935000] [DRV] RAND: pulsing start_tile
+# [SCB] PASS  tile #10 (c_tile_id=5 | dims=3x4x4 | relu=0)
+# [8235000] [DRV] RAND: saw ST_DONE
+# [8425000] [DRV] Driving [RAND] bank=1 a_id=59 b_id=145 c_id=11 | dims=(2x2x1) | clr=1 last_k=1 relu=0
+# [8465000] [DRV] RAND: pulsing start_tile
+# [SCB] PASS  tile #11 (c_tile_id=31 | dims=4x1x3 | relu=0)
+# [8745000] [DRV] RAND: saw ST_DONE
+# [8935000] [DRV] Driving [RAND] bank=0 a_id=58 b_id=41 c_id=13 | dims=(4x2x1) | clr=1 last_k=1 relu=0
+# [8975000] [DRV] RAND: pulsing start_tile
+# [SCB] PASS  tile #12 (c_tile_id=11 | dims=2x2x1 | relu=0)
+# [9275000] [DRV] RAND: saw ST_DONE
+# [9465000] [DRV] Driving [RAND] bank=0 a_id=94 b_id=255 c_id=7 | dims=(1x2x3) | clr=1 last_k=1 relu=1
+# [9505000] [DRV] RAND: pulsing start_tile
+# [SCB] PASS  tile #13 (c_tile_id=13 | dims=4x2x1 | relu=0)
+# [9775000] [DRV] RAND: saw ST_DONE
+# [9965000] [DRV] Driving [RAND] bank=1 a_id=69 b_id=176 c_id=27 | dims=(1x4x2) | clr=1 last_k=1 relu=1
+# [10005000] [DRV] RAND: pulsing start_tile
+# [SCB] PASS  tile #14 (c_tile_id=7 | dims=1x2x3 | relu=1)
+# [10275000] [DRV] RAND: saw ST_DONE
+# [10465000] [DRV] Driving [RAND] bank=0 a_id=112 b_id=207 c_id=1 | dims=(2x1x1) | clr=1 last_k=1 relu=1
+# [10505000] [DRV] RAND: pulsing start_tile
+# [SCB] PASS  tile #15 (c_tile_id=27 | dims=1x4x2 | relu=1)
+# [10785000] [DRV] RAND: saw ST_DONE
+# [10975000] [DRV] Driving [RAND] bank=1 a_id=237 b_id=143 c_id=14 | dims=(4x1x4) | clr=1 last_k=1 relu=1
+# [11015000] [DRV] RAND: pulsing start_tile
+# [SCB] PASS  tile #16 (c_tile_id=1 | dims=2x1x1 | relu=1)
+# [11315000] [DRV] RAND: saw ST_DONE
+# [11505000] [DRV] Driving [RAND] bank=1 a_id=19 b_id=44 c_id=27 | dims=(2x2x1) | clr=1 last_k=1 relu=0
+# [11545000] [DRV] RAND: pulsing start_tile
+# [SCB] PASS  tile #17 (c_tile_id=14 | dims=4x1x4 | relu=1)
+# [11825000] [DRV] RAND: saw ST_DONE
+# [12015000] [DRV] Driving [RAND] bank=0 a_id=243 b_id=7 c_id=28 | dims=(1x4x3) | clr=1 last_k=1 relu=0
+# [12055000] [DRV] RAND: pulsing start_tile
+# [SCB] PASS  tile #18 (c_tile_id=27 | dims=2x2x1 | relu=0)
+# [12325000] [DRV] RAND: saw ST_DONE
+# [12515000] [DRV] Driving [RAND] bank=1 a_id=161 b_id=134 c_id=18 | dims=(4x3x1) | clr=1 last_k=1 relu=0
+# [12555000] [DRV] RAND: pulsing start_tile
+# [SCB] PASS  tile #19 (c_tile_id=28 | dims=1x4x3 | relu=0)
+# [12855000] [DRV] RAND: saw ST_DONE
+# [13045000] [DRV] Driving [RAND] bank=0 a_id=76 b_id=255 c_id=30 | dims=(3x3x2) | clr=1 last_k=1 relu=0
+# [13085000] [DRV] RAND: pulsing start_tile
+# [SCB] PASS  tile #20 (c_tile_id=18 | dims=4x3x1 | relu=0)
+# [13375000] [DRV] RAND: saw ST_DONE
+# [13565000] [DRV] Driving [RAND] bank=0 a_id=161 b_id=24 c_id=12 | dims=(4x1x1) | clr=1 last_k=1 relu=1
+# [13605000] [DRV] RAND: pulsing start_tile
+# [SCB] PASS  tile #21 (c_tile_id=30 | dims=3x3x2 | relu=0)
+# [13905000] [DRV] RAND: saw ST_DONE
+# [14095000] [DRV] Driving [RAND] bank=1 a_id=247 b_id=123 c_id=4 | dims=(3x3x4) | clr=1 last_k=1 relu=0
+# [14135000] [DRV] RAND: pulsing start_tile
+# [SCB] PASS  tile #22 (c_tile_id=12 | dims=4x1x1 | relu=1)
+# [14425000] [DRV] RAND: saw ST_DONE
+# [14615000] [DRV] Driving [RAND] bank=0 a_id=107 b_id=171 c_id=24 | dims=(2x4x2) | clr=1 last_k=1 relu=1
+# [14655000] [DRV] RAND: pulsing start_tile
+# [SCB] PASS  tile #23 (c_tile_id=4 | dims=3x3x4 | relu=0)
+# [14935000] [DRV] RAND: saw ST_DONE
+# [15125000] [DRV] Driving [RAND] bank=0 a_id=59 b_id=83 c_id=14 | dims=(2x1x2) | clr=1 last_k=1 relu=0
+# [15165000] [DRV] RAND: pulsing start_tile
+# [SCB] PASS  tile #24 (c_tile_id=24 | dims=2x4x2 | relu=1)
+# [15445000] [DRV] RAND: saw ST_DONE
+# [15635000] [DRV] Driving [RAND] bank=1 a_id=100 b_id=10 c_id=27 | dims=(2x4x4) | clr=1 last_k=1 relu=0
+# [15675000] [DRV] RAND: pulsing start_tile
+# [SCB] PASS  tile #25 (c_tile_id=14 | dims=2x1x2 | relu=0)
+# [15955000] [DRV] RAND: saw ST_DONE
+# [16145000] [DRV] Driving [RAND] bank=0 a_id=158 b_id=195 c_id=24 | dims=(4x2x4) | clr=1 last_k=1 relu=1
+# [16185000] [DRV] RAND: pulsing start_tile
+# [SCB] PASS  tile #26 (c_tile_id=27 | dims=2x4x4 | relu=0)
+# [16485000] [DRV] RAND: saw ST_DONE
+# [16675000] [DRV] Driving [RAND] bank=0 a_id=255 b_id=181 c_id=0 | dims=(4x3x2) | clr=1 last_k=1 relu=0
+# [16715000] [DRV] RAND: pulsing start_tile
+# [SCB] PASS  tile #27 (c_tile_id=24 | dims=4x2x4 | relu=1)
+# [17015000] [DRV] RAND: saw ST_DONE
+# [17205000] [DRV] Driving [RAND] bank=1 a_id=195 b_id=106 c_id=21 | dims=(4x3x2) | clr=1 last_k=1 relu=1
+# [17245000] [DRV] RAND: pulsing start_tile
+# [SCB] PASS  tile #28 (c_tile_id=0 | dims=4x3x2 | relu=0)
+# [17545000] [DRV] RAND: saw ST_DONE
+# [SCB] PASS  tile #29 (c_tile_id=21 | dims=4x3x2 | relu=1)
+# ========================================================
+# [SCB] FINAL SCOREBOARD SUMMARY
+#       Total K-chunks seen : 34
+#       Final tiles checked : 29
+#       PASSED              : 29
+#       FAILED              : 0
+# ========================================================
+# [TEST] Simulation complete.
+# ** Note: $finish    : ./sim/tb_compute_top/tb_compute_top.sv(62)
+#    Time: 17895 ns  Iteration: 1  Instance: /tb_compute_top
+# End time: 10:09:58 on Dec 24,2026, Elapsed time: 0:00:15
+# Errors: 0, Warnings: 0

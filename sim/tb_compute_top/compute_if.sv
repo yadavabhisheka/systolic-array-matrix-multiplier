@@ -1,3 +1,4 @@
+`timescale 1ns/1ps
 `ifndef COMPUTE_IF_SV
 `define COMPUTE_IF_SV
 interface compute_if(input logic clk);
