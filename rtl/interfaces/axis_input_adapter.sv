@@ -1,5 +1,4 @@
 `timescale 1ns / 1ps
-`default_nettype none
 import accelerator_pkg::*;
 
 module axis_input_adapter (

@@ -5,30 +5,30 @@ module accelerator_top(
     input logic aclk,
     input logic aresetn,
 //S_AXI_LITE
-    input logic [AXIL_ADDR_W-1:0] s_axil_awaddr,
+    input logic [5:0] s_axil_awaddr,
     input logic s_axil_awvalid,
     output logic s_axil_awready,
-    input logic [AXIL_DATA_W-1:0] s_axil_wdata,
-    input logic [AXIL_STRB_W-1:0] s_axil_wstrb,
+    input logic [31:0] s_axil_wdata,
+    input logic [3:0] s_axil_wstrb,
     input logic s_axil_wvalid,
     output logic s_axil_wready,
     output logic [1:0] s_axil_bresp,
     output logic s_axil_bvalid,
     input logic s_axil_bready,
-    input logic [AXIL_ADDR_W-1:0] s_axil_araddr,
+    input logic [5:0] s_axil_araddr,
     input logic s_axil_arvalid,
     output logic s_axil_arready,
-    output logic [AXIL_DATA_W-1:0] s_axil_rdata,
+    output logic [31:0] s_axil_rdata,
     output logic [1:0] s_axil_rresp,
     output logic s_axil_rvalid,
     input logic s_axil_rready,
 //S_AXIS
-    input logic [AXIS_W-1:0] s_axis_tdata,
+    input logic [31:0] s_axis_tdata,
     input logic s_axis_tvalid,
     output logic s_axis_tready,
     input logic s_axis_tlast,
 //M_AXIS
-    output logic [AXIS_W-1:0] m_axis_tdata,
+    output logic [31:0] m_axis_tdata,
     output logic m_axis_tvalid,
     input logic m_axis_tready,
     output logic m_axis_tlast
@@ -36,8 +36,6 @@ module accelerator_top(
 //reset
 logic rst;
 logic core_rst;
-assign rst = ~aresetn;
-assign core_rst = rst || soft_rst_pulse;
 
 //config wires
 logic start_pulse;
@@ -84,6 +82,9 @@ logic out_drain_done;
 logic host_c_rd_en;
 logic [BRAM_ADDR_W-1:0] host_c_rd_addr;
 acc_t host_c_rd_data;
+
+assign rst = ~aresetn;
+assign core_rst = rst || soft_rst_pulse;
 
 axi_lite_ctrl_regs u_axi_lite_ctrl_regs(
     .clk(aclk),
@@ -174,7 +175,8 @@ axis_input_adapter u_axis_input_adapter(
     .wr_addr(wr_addr),
     .wr_data(wr_data),
     .load_done(in_load_done),
-    .err_code(in_err_code)
+    .err_code(in_err_code),
+    .base_tile_id((load_target == TARGET_A) ? a_tile_id : b_tile_id)
 );
 
 compute_storage_top u_compute_storage_top(

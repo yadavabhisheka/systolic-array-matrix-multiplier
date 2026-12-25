@@ -1,3 +1,4 @@
+
 # ---- C++ build output (CMake, anywhere in the repo) ----
 build/
 CMakeFiles/
@@ -11,7 +12,7 @@ Makefile
 *.obj
 *.out
 
-# ---- Python (for your python implementation folder, later use) ----
+# ---- Python ----
 __pycache__/
 *.pyc
 *.pyo
@@ -47,6 +48,7 @@ qrun.out/
 *.str
 *.backup.jou
 *.backup.log
+nlviewcommon.logfile
 *.dcp
 *.bit
 *.bin
@@ -69,8 +71,15 @@ xsim.dir/
 webtalk*
 usage_statistics_webtalk.*
 
+# Ignore local Vivado/Vitis workspaces (share via scripts/ and sw/ instead)
+vivado_work/
+vitis_ws/
+
 # ---- Editor / OS junk ----
 .vscode/
 *.swp
 Thumbs.db
-.DS_Store
+# Ignore local Vivado/Vitis workspaces and extra logs
+vivado_work/
+vitis_ws/
+nlviewcommon.logfile
