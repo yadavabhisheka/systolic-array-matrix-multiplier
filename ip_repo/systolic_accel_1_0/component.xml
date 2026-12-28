@@ -249,7 +249,7 @@
       <spirit:parameters>
         <spirit:parameter>
           <spirit:name>POLARITY</spirit:name>
-          <spirit:value spirit:id="BUSIFPARAM_VALUE.ARESETN.POLARITY" spirit:choiceRef="choice_list_74b5137e">ACTIVE_LOW</spirit:value>
+          <spirit:value spirit:id="BUSIFPARAM_VALUE.ARESETN.POLARITY" spirit:choiceRef="choice_list_9d8b0d81">ACTIVE_LOW</spirit:value>
         </spirit:parameter>
       </spirit:parameters>
     </spirit:busInterface>
@@ -308,7 +308,7 @@
         <spirit:parameters>
           <spirit:parameter>
             <spirit:name>viewChecksum</spirit:name>
-            <spirit:value>8c7baa5e</spirit:value>
+            <spirit:value>67aa9083</spirit:value>
           </spirit:parameter>
         </spirit:parameters>
       </spirit:view>
@@ -324,7 +324,7 @@
         <spirit:parameters>
           <spirit:parameter>
             <spirit:name>viewChecksum</spirit:name>
-            <spirit:value>8c7baa5e</spirit:value>
+            <spirit:value>67aa9083</spirit:value>
           </spirit:parameter>
         </spirit:parameters>
       </spirit:view>
@@ -771,7 +771,7 @@
   </spirit:model>
   <spirit:choices>
     <spirit:choice>
-      <spirit:name>choice_list_74b5137e</spirit:name>
+      <spirit:name>choice_list_9d8b0d81</spirit:name>
       <spirit:enumeration>ACTIVE_HIGH</spirit:enumeration>
       <spirit:enumeration>ACTIVE_LOW</spirit:enumeration>
     </spirit:choice>
@@ -957,14 +957,14 @@
       </xilinx:taxonomies>
       <xilinx:displayName>Systolic MatMul Accelerator 4x4</xilinx:displayName>
       <xilinx:definitionSource>package_project</xilinx:definitionSource>
-      <xilinx:coreRevision>2</xilinx:coreRevision>
-      <xilinx:coreCreationDateTime>2026-12-24T17:52:27Z</xilinx:coreCreationDateTime>
+      <xilinx:coreRevision>3</xilinx:coreRevision>
+      <xilinx:coreCreationDateTime>2026-12-26T09:38:31Z</xilinx:coreCreationDateTime>
     </xilinx:coreExtensions>
     <xilinx:packagingInfo>
       <xilinx:xilinxVersion>2026.1</xilinx:xilinxVersion>
-      <xilinx:checksum xilinx:scope="busInterfaces" xilinx:value="96861400"/>
+      <xilinx:checksum xilinx:scope="busInterfaces" xilinx:value="108ca77b"/>
       <xilinx:checksum xilinx:scope="memoryMaps" xilinx:value="26acfa7c"/>
-      <xilinx:checksum xilinx:scope="fileGroups" xilinx:value="cdc63f9e"/>
+      <xilinx:checksum xilinx:scope="fileGroups" xilinx:value="e3aed5d1"/>
       <xilinx:checksum xilinx:scope="ports" xilinx:value="0205a34d"/>
       <xilinx:checksum xilinx:scope="parameters" xilinx:value="9a5593b9"/>
     </xilinx:packagingInfo>
