@@ -4,16 +4,39 @@
 
 #include <string.h>
 #include "xil_cache.h"
-#include "xiltimer.h"
+#include "xil_io.h"
 
 #define ACCEL_FSM_TIMEOUT   5000000U
 #define TILE_IN_BYTES       16U     /* 4x4 INT8 = 16 bytes = 4 x 32-bit beats */
 #define TILE_OUT_MAX_BYTES  64U     /* 4x4 INT32 = 64 bytes */
 
+/* Zynq-7000 Cortex-A9 Global Timer (clocked at 1/2 CPU frequency: CPU_3x2x) */
+#define GTIMER_COUNTER_LOW   0xF8F00200U
+#define GTIMER_COUNTER_HIGH  0xF8F00204U
+#define GTIMER_CTRL_REG      0xF8F00208U
+#define GTIMER_FREQ_HZ       333333333.0  /* 666.667 MHz / 2 on ZedBoard */
+
 /* 64-byte-aligned DDR3 staging buffers for AXI DMA (cache-line safe) */
 static int8_t  tx_b_buf[16] __attribute__((aligned(64)));
 static int8_t  tx_a_buf[16] __attribute__((aligned(64)));
 static int32_t rx_c_buf[16] __attribute__((aligned(64)));
+
+static void gtimer_init(void) {
+    uint32_t ctrl = Xil_In32(GTIMER_CTRL_REG);
+    if ((ctrl & 0x01U) == 0U) {
+        Xil_Out32(GTIMER_CTRL_REG, ctrl | 0x01U);
+    }
+}
+
+static uint64_t gtimer_read64(void) {
+    uint32_t hi1, lo, hi2;
+    do {
+        hi1 = Xil_In32(GTIMER_COUNTER_HIGH);
+        lo  = Xil_In32(GTIMER_COUNTER_LOW);
+        hi2 = Xil_In32(GTIMER_COUNTER_HIGH);
+    } while (hi1 != hi2);
+    return ((uint64_t)hi1 << 32) | (uint64_t)lo;
+}
 
 static void pack_tile_i8(int8_t dst[16],
                          const int8_t *src,
@@ -22,8 +45,8 @@ static void pack_tile_i8(int8_t dst[16],
                          uint32_t col_base,
                          uint32_t valid_rows,
                          uint32_t valid_cols) {
-    for (uint32_t r = 0; r < TILE_SZ; r++) {
-        for (uint32_t c = 0; c < TILE_SZ; c++) {
+    for (uint32_t r = 0U; r < TILE_SZ; r++) {
+        for (uint32_t c = 0U; c < TILE_SZ; c++) {
             if (r < valid_rows && c < valid_cols) {
                 dst[r * TILE_SZ + c] = src[(row_base + r) * src_stride + (col_base + c)];
             } else {
@@ -34,6 +57,8 @@ static void pack_tile_i8(int8_t dst[16],
 }
 
 int accel_init(void) {
+    gtimer_init();
+
     int rc = dma_init(DMA_DEFAULT_TIMEOUT);
     if (rc != DMA_OK) {
         return ACCEL_ERR_DMA;
@@ -61,8 +86,8 @@ int accel_run_gemm(const int8_t *A,
     memset(&local_stats, 0, sizeof(local_stats));
     local_stats.pl_cycles_min = 0xFFFFFFFFU;
 
-    XTime t_start, t_end;
-    XTime_GetTime(&t_start);
+    gtimer_init();
+    uint64_t t_start = gtimer_read64();
 
     /* Program full matrix dimensions and ReLU enable */
     accel_write(REG_M_DIM, M);
@@ -180,14 +205,14 @@ int accel_run_gemm(const int8_t *A,
         }
     }
 
-    XTime_GetTime(&t_end);
+    uint64_t t_end = gtimer_read64();
 
     if (local_stats.total_tiles == 0U) {
         local_stats.pl_cycles_min = 0U;
     }
 
-    double e2e_us = 1000000.0 * (double)(t_end - t_start) / (double)COUNTS_PER_SECOND;
-    double pl_us  = (double)local_stats.pl_cycles_sum / PL_CLK_MHZ;
+    double e2e_us = 1000000.0 * (double)(t_end - t_start) / GTIMER_FREQ_HZ;
+    double pl_us  = (double)local_stats.pl_cycles_sum / (double)PL_CLK_MHZ;
     uint64_t ops  = 2ULL * (uint64_t)M * (uint64_t)N * (uint64_t)K;
 
     local_stats.e2e_time_us         = e2e_us;
