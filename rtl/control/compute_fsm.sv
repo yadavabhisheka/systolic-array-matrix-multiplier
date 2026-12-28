@@ -80,7 +80,7 @@ always_comb begin
         end
 
         ST_DRAIN_C: begin
-            drain_en = 1'b1;
+            drain_en = !out_drain_done;
             fsm_busy = 1'b1;
         end
 
