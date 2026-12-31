@@ -1,0 +1,72 @@
+
+========================================
+ Systolic Array Verification & Benchmark
+ PL_CLK: 100 MHz | ACCEL: 0x40000000 | DMA: 0x40400000
+========================================
+
+========================================
+[PASS] 4x4 Identity (4x4x4, ReLU=0) | rc=0 | mismatches=0/16
+  HW Output C:
+    [-8, -7, -6, -5]
+    [-4, -3, -2, -1]
+    [0, 1, 2, 3]
+    [4, 5, 6, 7]
+  tiles=1 | pl_cycles=463 (min=463, max=463) | dma_polls=4 | err=0x00000000
+  e2e=15.90 us | ovh=11.27 us | ops=128 | eff_gops=0.0080
+========================================
+[PASS] 4x4 Signed Extremes (ReLU=0) (4x4x4, ReLU=0) | rc=0 | mismatches=0/16
+  HW Output C:
+    [-32639, 32386, -32639, 32386]
+    [32386, -32639, 32386, -32639]
+    [-32639, 32386, -32639, 32386]
+    [32386, -32639, 32386, -32639]
+  tiles=1 | pl_cycles=450 (min=450, max=450) | dma_polls=5 | err=0x00000000
+  e2e=12.68 us | ovh=8.18 us | ops=128 | eff_gops=0.0100
+========================================
+[PASS] 4x4 Signed Extremes (ReLU=1) (4x4x4, ReLU=1) | rc=0 | mismatches=0/16
+  HW Output C:
+    [0, 32386, 0, 32386]
+    [32386, 0, 32386, 0]
+    [0, 32386, 0, 32386]
+    [32386, 0, 32386, 0]
+  tiles=1 | pl_cycles=445 (min=445, max=445) | dma_polls=5 | err=0x00000000
+  e2e=12.62 us | ovh=8.17 us | ops=128 | eff_gops=0.0101
+========================================
+[PASS] 6x5x7 Edge Pad (ReLU=0) (6x5x7, ReLU=0) | rc=0 | mismatches=0/30
+  tiles=8 | pl_cycles=3393 (min=404, max=458) | dma_polls=36 | err=0x00000000
+  e2e=78.52 us | ovh=44.59 us | ops=420 | eff_gops=0.0053
+========================================
+[PASS] 16x16x16 Multi-K (ReLU=0) (16x16x16, ReLU=0) | rc=0 | mismatches=0/256
+  tiles=64 | pl_cycles=27346 (min=406, max=460) | dma_polls=273 | err=0x00000000
+  e2e=566.16 us | ovh=292.70 us | ops=8192 | eff_gops=0.0144
+========================================
+[PASS] 16x16x16 Multi-K (ReLU=1) (16x16x16, ReLU=1) | rc=0 | mismatches=0/256
+  tiles=64 | pl_cycles=27340 (min=407, max=458) | dma_polls=272 | err=0x00000000
+  e2e=564.66 us | ovh=291.26 us | ops=8192 | eff_gops=0.0145
+========================================
+[PASS] 19x27x13 Edge Tile (ReLU=0) (19x27x13, ReLU=0) | rc=0 | mismatches=0/513
+  tiles=140 | pl_cycles=59596 (min=402, max=457) | dma_polls=596 | err=0x00000000
+  e2e=1216.74 us | ovh=620.78 us | ops=13338 | eff_gops=0.0109
+========================================
+[PASS] 32x32x32 Tiled (ReLU=0) (32x32x32, ReLU=0) | rc=0 | mismatches=0/1024
+  tiles=512 | pl_cycles=217360 (min=406, max=465) | dma_polls=2115 | err=0x00000000
+  e2e=4289.40 us | ovh=2115.80 us | ops=65536 | eff_gops=0.0152
+
+================================================================================
+ FINAL VERIFICATION & PERFORMANCE REPORT
+ PL_CLK: 100 MHz | ACCEL: 0x40000000 | DMA: 0x40400000
+--------------------------------------------------------------------------------
+Case  Dims        ReLU  Tiles  PL_Cyc    E2E(us)   Ovh(us)   GOPS     Status
+--------------------------------------------------------------------------------
+T1     4x 4x 4    0       1       463      15.90     11.27   0.0080   PASS
+T2     4x 4x 4    0       1       450      12.68      8.18   0.0100   PASS
+T3     4x 4x 4    1       1       445      12.62      8.17   0.0101   PASS
+T4     6x 5x 7    0       8      3393      78.52     44.59   0.0053   PASS
+T5    16x16x16    0      64     27346     566.16    292.70   0.0144   PASS
+T6    16x16x16    1      64     27340     564.66    291.26   0.0145   PASS
+T7    19x27x13    0     140     59596    1216.74    620.78   0.0109   PASS
+T8    32x32x32    0     512    217360    4289.40   2115.80   0.0152   PASS
+--------------------------------------------------------------------------------
+ [SUMMARY] TOTAL=8 | PASS=8 | FAIL=0
+================================================================================
+[DONE] Verification suite finished.
